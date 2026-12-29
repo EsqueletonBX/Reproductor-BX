@@ -1792,6 +1792,7 @@ class LenguaEn {
         m["Pantalla completa (F11)"] := "Full screen (F11)"
         m["Elegí el idioma del programa. Lo podés cambiar en Ajustes.`nChoose the language for the app. You can change it in Settings."] := "Choose the language for the app. You can change it in Settings."
         p.Push(["^No se encontró el archivo: (.+)$", "File not found: $1"])
+        p.Push(["^Se borró del disco: (.+)$", "Deleted from disk: $1"])
         p.Push(["^Atrasar (\d+) s$", "Back $1 s"])
         p.Push(["^Adelantar (\d+) s$", "Forward $1 s"])
         p.Push(["^¿Borrar la lista «(.+)»\?$", "Delete the playlist “$1”?"])
@@ -2478,7 +2479,9 @@ class App {
                 quita.Push(r)
         for r in quita
             this.bib.Delete(r), this.bibCambio := true
-        i := this.cola.Length                               ; lo borrado sale también de la cola (menos lo que está sonando)
+        if (this.actual != "" && !FileExist(this.actual))   ; borraron la que sonaba: deja de sonar y sigue con la que viene
+            this.SeBorro()
+        i := this.cola.Length                               ; lo borrado sale también de la cola
         while (i >= 1) {
             if (this.cola[i] != this.actual && !FileExist(this.cola[i])) {
                 this.cola.RemoveAt(i)
@@ -2494,6 +2497,20 @@ class App {
             SetTimer(this.fLee, -10)
         else
             this.escaneando := false, this.GuardaBib(), this.bibSucia ? SetTimer(this.fArma, -1) : 0, this.Otra()
+    }
+    static SeBorro() {
+        r := this.actual, iba := Motor.va, t := this.SinExt(r)
+        Motor.Quita(), this.actual := "", this.ultPos := 0
+        if (i := this.Ind(this.cola, r, 0)) {
+            this.cola.RemoveAt(i)
+            if (i < this.idx)
+                this.idx--
+        }
+        this.Aviso("Se borró del disco: " t)
+        if (this.idx >= 1 && this.idx <= this.cola.Length)
+            this.Carga(iba)                                 ; la que venía después ocupa su lugar
+        else
+            this.idx := this.cola.Length ? this.cola.Length : 0, this.ColocaVideo(), this.Refresca()
     }
     static Otra() {                                         ; si cambió algo mientras leía, vuelve a mirar
         if this.otraVez
@@ -2878,6 +2895,8 @@ class App {
     static Tic() {
         if (this.actual = "")
             return
+        if (!Motor.video && this.rvPuesto = "" && (DllCall("GetWindowLongPtr", "ptr", this.vh, "int", -16, "ptr") & 0x10000000))
+            this.vg.Hide()                                  ; música: la ventanita del video no se ve (si no, queda un cuadrado negro en la esquina)
         st := Motor.Estado(), p := Motor.Pos, dur := Motor.Duracion()
         if (st = 2)
             Motor.vio := true
@@ -2906,6 +2925,8 @@ class App {
         if !ve {
             if (this.rvPuesto != "")
                 this.vg.Hide(), this.rvPuesto := "", this.TomaFoco()
+            else if (DllCall("GetWindowLongPtr", "ptr", this.vh, "int", -16, "ptr") & 0x10000000)   ; la mostró Windows al abrir el archivo: el cuadrado negro de la esquina
+                this.vg.Hide()
             return
         }
         k := Gfx.esc, r := this.rv, x := Round(r[1] * k), y := Round(r[2] * k), w := Round(r[3] * k), h := Round(r[4] * k), s := x "|" y "|" w "|" h
