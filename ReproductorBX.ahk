@@ -2,8 +2,8 @@
 ;@Ahk2Exe-SetProductName Reproductor BX
 ;@Ahk2Exe-SetCompanyName EsqueletonBX
 ;@Ahk2Exe-SetCopyright © 2026 EsqueletonBX
-;@Ahk2Exe-SetFileVersion 1.0.0
-;@Ahk2Exe-SetProductVersion 1.0.0
+;@Ahk2Exe-SetFileVersion 1.1.0
+;@Ahk2Exe-SetProductVersion 1.1.0
 ;@Ahk2Exe-SetOrigFilename ReproductorBX.exe
 
 #Requires AutoHotkey v2.0
@@ -335,8 +335,10 @@ class Tema {
     static materiales := ["Mica", "Mica Alt", "Acrílico", "Sólido", "HyperGlass"]
     static material := "Acrílico", modo := "Sistema", acento := "Sistema"
     static colores := Map("Celeste", [0x60CDFF, 0x005FB8], "Menta", [0x6CD9B0, 0x0B7A55], "Violeta", [0xC4A7FF, 0x6B3FC4]
-        , "Rosa", [0xFF9CC8, 0xB8306F], "Naranja", [0xFFB26B, 0xB0530A], "Rojo", [0xFF99A4, 0xC42B1C], "Amarillo", [0xF9D65C, 0x7A5C00])
-    static ordenCol := ["Sistema", "Celeste", "Menta", "Violeta", "Rosa", "Naranja", "Rojo", "Amarillo"]
+        , "Rosa", [0xFF9CC8, 0xB8306F], "Naranja", [0xFFB26B, 0xB0530A], "Rojo", [0xFF99A4, 0xC42B1C], "Amarillo", [0xF9D65C, 0x7A5C00]
+        , "Azul", [0x78BEE8, 0x1E6FA6], "Índigo", [0x8E9BF0, 0x3F4FB0], "Púrpura", [0x9C74FC, 0x5B2FC9], "Rubí", [0xEC494E, 0xB3262B]     ; los de cada programa (como en la página)
+        , "Mandarina", [0xF88B40, 0xB04E05], "Ámbar", [0xF0B33B, 0x8A5A00], "Verde", [0x70D562, 0x2B7A1F])
+    static ordenCol := ["Sistema", "Celeste", "Azul", "Índigo", "Púrpura", "Violeta", "Rosa", "Rubí", "Rojo", "Mandarina", "Naranja", "Ámbar", "Amarillo", "Verde", "Menta"]
     static P := {}, opaco := false, falso := false, motor := "Automático", falla := false, intens := "Normal", plano := false, tono := "Predeterminado", tonos := ["Predeterminado", "Grafito"]
     ; HyperGlass: los mismos ajustes que rustyfiles, de 0 a 100
     static vivo := true, escarcha := 52, tinte := 50, refraccion := 67, saturacion := 62, capa := 50, refMax := true, congela := true, vidrioWin := true, redondo := false
@@ -1326,7 +1328,7 @@ class LenguaEn {
         m["Automático"] := "Automatic"
         m["Fondo de pantalla"] := "Wallpaper"
         m["Celeste"] := "Sky blue"
-        m["Menta"] := "Mint"
+        m["Menta"] := "Mint", m["Azul"] := "Blue", m["Índigo"] := "Indigo", m["Púrpura"] := "Purple", m["Rubí"] := "Ruby", m["Mandarina"] := "Tangerine", m["Ámbar"] := "Amber", m["Verde"] := "Green"
         m["Violeta"] := "Violet"
         m["Rosa"] := "Pink"
         m["Naranja"] := "Orange"
@@ -2107,7 +2109,7 @@ class Mini {
 
 ; ══════════════════════════ APLICACIÓN ═════════════════════════════
 class App {
-    static nombre := "Reproductor BX", version := "1.0.0", dir := A_AppData "\ReproductorBX", interno := "ReproductorBX·Principal"
+    static nombre := "Reproductor BX", version := "1.1.0", dir := A_AppData "\ReproductorBX", interno := "ReproductorBX·Principal"
     static vista := "edit", eds := Map(), foco := "", hits := [], hitsN := [], clips := [], sobre := "", presion := ""
     static anim := Map(), scr := Map(), lim := Map(), limV := Map(), pop := 0, dlg := 0, avisoT := "", parpadeo := true, fijada := false
     static activa := true, arrastre := 0, tPrev := 0, cursorI := false, hwnd := 0, maxi := false, mx := 0, my := 0, dt := 16
@@ -2277,7 +2279,7 @@ class App {
     static Lee() {
         f := this.dir "\config.ini", L := (k, d) => IniRead(f, "general", k, d)
         this.idioma := L("idioma", ""), Lengua.Pon(this.idioma = "" ? Lengua.Sistema() : this.idioma)
-        Tema.motor := L("motor", "Automático"), Tema.motor := Tema.motor = "Windows" || Tema.motor = "Fondo de pantalla" ? Tema.motor : "Automático", Tema.material := L("material", "Acrílico"), Tema.modo := L("tema", "Sistema"), Tema.acento := L("acento", "Sistema"), Tema.intens := L("intensidad", "Normal"), Tema.tono := L("tono", "") = "Grafito" ? "Grafito" : "Predeterminado"
+        Tema.motor := L("motor", "Automático"), Tema.motor := Tema.motor = "Windows" || Tema.motor = "Fondo de pantalla" ? Tema.motor : "Automático", Tema.material := L("material", "Acrílico"), Tema.modo := L("tema", "Sistema"), Tema.acento := L("acento", "Mandarina"), Tema.intens := L("intensidad", "Normal"), Tema.tono := L("tono", "") = "Grafito" ? "Grafito" : "Predeterminado"
         Tema.material := Tema.materiales[this.Ind(Tema.materiales, Tema.material, 3)]
         Tema.LeeVidrio(L)
         if (Tema.acento != "Sistema" && !Tema.colores.Has(Tema.acento))
@@ -5015,18 +5017,18 @@ class App {
             }
         }
         K("amod", F("Tema", "Oscuro, claro o el que use Windows"), this.modos, this.Ind(this.modos, Tema.modo), ObjBindMethod(this, "PonTema", "modo", this.modos))
-        q := F("Color de acento", Tema.acento = "Sistema" ? "Sistema (el de Windows)" : Tema.acento), px := xi + wi - 14 - Tema.ordenCol.Length * 28
+        q := F("Color de acento", Tema.acento = "Sistema" ? "Sistema (el de Windows)" : Tema.acento, 96), px := xi + 6     ; los colores van en una fila abajo del texto
         for n in Tema.ordenCol {
             c := n = "Sistema" ? 0 : 0xFF000000 | Tema.colores[n][P.oscuro ? 1 : 2], id := "ac" n, mx := px + 14
             if c
-                Gfx.Punto(mx, q + 31, 9, c)
+                Gfx.Punto(mx, q + 70, 9, c)
             else
-                Gfx.Aro(mx, q + 31, 8.5, P.texto2, 1.4), Gfx.Texto("A", mx - 9, q + 21, 18, 19, 11, P.texto2, 1, "s")
+                Gfx.Aro(mx, q + 70, 8.5, P.texto2, 1.4), Gfx.Texto("A", mx - 9, q + 60, 18, 19, 11, P.texto2, 1, "s")
             if (Tema.acento = n)
-                Gfx.Aro(mx, q + 31, 12, P.texto, 1.6)
+                Gfx.Aro(mx, q + 70, 12, P.texto, 1.6)
             else if (this.sobre == id)
-                Gfx.Aro(mx, q + 31, 12, P.texto3, 1.2)
-            this.Hit(id, px, q + 17, 28, 28, ObjBindMethod(this, "PonAc", n)), px += 28
+                Gfx.Aro(mx, q + 70, 12, P.texto3, 1.2)
+            this.Hit(id, px, q + 56, 28, 28, ObjBindMethod(this, "PonAc", n)), px += 28
         }
         K("azoo", F("Tamaño de la interfaz", "Agranda o achica menús y botones"), ["90 %", "100 %", "110 %", "125 %"], this.Ind(this.zooms, this.escala, 2), ObjBindMethod(this, "PonZoom"))
         K("alet", F("Letra de los menús", "Nítido usa el ClearType de Windows cuando el fondo es liso"), ["Nítido", "Suave"], Gfx.letra = "Suave" ? 2 : 1, ObjBindMethod(this, "PonLetra"))

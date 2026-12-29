@@ -47,7 +47,7 @@ La velocidad va de 0,5x a 2x, para escuchar más rápido o más despacio.
 - **Bibliotecas.** Qué carpetas de música y de videos se leen.
 - **Reproducción.** Cuánto atrasan y adelantan las flechas, seguir donde quedó y las teclas multimedia.
 - **Privacidad.** Recordar o no lo escuchado hace poco.
-- **Apariencia.** Tema oscuro, claro o el de Windows, color de acento y material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass.
+- **Apariencia.** Tema oscuro, claro o el de Windows. Color de acento: el de Windows o uno de los catorce que trae. Cada programa empieza con su propio color, el mismo de su página. Material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass.
 - **Idioma y actualizaciones.** Español o inglés, y cada cuánto busca una versión nueva.
 
 ## Cómo se instala
