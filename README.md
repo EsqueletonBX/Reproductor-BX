@@ -20,13 +20,13 @@ Reproduce música y videos con el motor que ya trae Windows, así que abre los m
 - **Sigue donde quedó.** Al abrirlo, deja lista la última que sonaba en el mismo punto.
 - **Abrir con.** Se suma a «Abrir con» de la música y los videos, sin cambiar el programa que los abre.
 
-![La cola de reproducción con ocho canciones y la que suena marcada](img/repro2.webp)
+![La cola de reproducción con ocho canciones y el menú de velocidad abierto](img/repro2.webp)
 
-La cola muestra lo que viene. Podés guardarla como lista o vaciarla.
+La cola muestra lo que viene y podés guardarla como lista. La velocidad va de 0,5x a 2x.
 
-![Inicio con lo agregado hace poco y el menú de velocidad abierto](img/repro3.webp)
+![La vista de la canción que suena, con su carátula y la que sigue](img/repro3.webp)
 
-La velocidad va de 0,5x a 2x, para escuchar más rápido o más despacio.
+Al tocar la canción que suena se abre en grande, con lo que viene a continuación.
 
 ## Atajos
 
