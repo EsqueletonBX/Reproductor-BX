@@ -90,5 +90,6 @@ Ninguno tuyo. Solo se conecta para ver si hay una versión nueva.
 - [Grabadora BX](https://github.com/EsqueletonBX/Grabadora-BX): alternativa a la Grabadora de sonidos de Windows
 - [Ejecutar BX](https://github.com/EsqueletonBX/Ejecutar-BX): alternativa al Ejecutar de Windows
 - [Reloj BX](https://github.com/EsqueletonBX/Reloj-BX): alternativa al Reloj de Windows
+- [Tiempo BX](https://github.com/EsqueletonBX/Tiempo-BX): alternativa a El Tiempo de Windows
 
 Hecho por mí (EsqueletonBX) con AutoHotkey 2.0.35.
