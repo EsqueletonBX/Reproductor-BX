@@ -47,7 +47,8 @@ Al tocar la canción que suena se abre en grande, con lo que viene a continuaci�
 - **Bibliotecas.** Qué carpetas de música y de videos se leen.
 - **Reproducción.** Cuánto atrasan y adelantan las flechas, seguir donde quedó y las teclas multimedia.
 - **Privacidad.** Recordar o no lo escuchado hace poco.
-- **Apariencia.** Tema oscuro, claro o el de Windows. Color de acento: el de Windows o uno de los catorce que trae. Cada programa empieza con su propio color, el mismo de su página. Material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass.
+- **Apariencia.** Tema oscuro, claro o el de Windows. Color de acento: el de Windows o uno de los catorce que trae. Cada programa empieza con su propio color, el mismo de su página. Material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass, con su transparencia, el tono del fondo y el origen del efecto.
+- **Tamaño y letra.** El tamaño de la interfaz, la letra de los menús nítida o suave, la letra más gruesa y qué tan gruesa (semi negrita, negrita o extra negrita), el tamaño de la letra y las animaciones.
 - **Idioma y actualizaciones.** Español o inglés, y cada cuánto busca una versión nueva.
 
 ## Cómo se instala
